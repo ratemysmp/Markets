@@ -18,6 +18,7 @@ import ca.tweetzy.markets.listeners.PlayerJoinListener;
 import ca.tweetzy.markets.model.manager.*;
 import ca.tweetzy.markets.settings.Settings;
 import ca.tweetzy.markets.settings.Translations;
+import ca.tweetzy.markets.task.DatabaseDumpTask;
 import co.aikar.taskchain.BukkitTaskChainFactory;
 import co.aikar.taskchain.TaskChain;
 import co.aikar.taskchain.TaskChainFactory;
@@ -46,6 +47,9 @@ public final class Markets extends FlightPlugin {
 	private final RequestManager requestManager = new RequestManager();
 	private final OfflineItemPaymentManager offlineItemPaymentManager = new OfflineItemPaymentManager();
 	private final TransactionManager transactionManager = new TransactionManager();
+
+	// database dump task
+	private final DatabaseDumpTask databaseDumpTask = new DatabaseDumpTask();
 
 	// default vault economy
 	private Economy economy = null;
@@ -130,6 +134,9 @@ public final class Markets extends FlightPlugin {
 				new CommandStats(),
 				new CommandReload()
 		);
+
+		// start database dump scheduler
+		this.databaseDumpTask.start();
 	}
 
 	@Override
@@ -139,6 +146,7 @@ public final class Markets extends FlightPlugin {
 
 	@Override
 	protected void onSleep() {
+		this.databaseDumpTask.stop();
 		shutdownDataManager(this.dataManager);
 	}
 
@@ -200,6 +208,10 @@ public final class Markets extends FlightPlugin {
 
 	public static RequestManager getRequestManager() {
 		return getInstance().requestManager;
+	}
+
+	public static DatabaseDumpTask getDatabaseDumpTask() {
+		return getInstance().databaseDumpTask;
 	}
 
 	public static Economy getEconomy() {

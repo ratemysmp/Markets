@@ -28,6 +28,13 @@ public final class Settings extends FlightSettings {
 	public static final ConfigEntry DATABASE_PASSWORD = create("database.password", "Password1.", "What is the password to the user connecting?");
 	public static final ConfigEntry DATABASE_CUSTOM_PARAMS = create("database.custom parameters", "?useUnicode=yes&characterEncoding=UTF-8&useServerPrepStmts=false&rewriteBatchedStatements=true&useSSL=true", "Leave this alone if you don't know what you're doing. Set to 'None' to use no custom connection params");
 
+	/*
+	========================= Database Dump Settings =========================
+	 */
+	public static final ConfigEntry DATABASE_DUMP_ENABLED = create("database.dump.enabled", false, "Should the plugin create daily database dumps?");
+	public static final ConfigEntry DATABASE_DUMP_TIME = create("database.dump.time", "03:00", "What time should the daily dump run? (24-hour format HH:mm)");
+	public static final ConfigEntry DATABASE_DUMP_MYSQLDUMP_PATH = create("database.dump.mysqldump path", "mysqldump", "Path to mysqldump executable. Use 'mysqldump' if it's in your PATH, otherwise provide full path like '/usr/bin/mysqldump'");
+
 
 	/*
 	========================= Admin Market Stuff =========================
